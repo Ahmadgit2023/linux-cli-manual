@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manual interactivo bilingüe (Español / Árabe) para aprender Linux desde cero con terminal simulada, editor nano y ejercicios prácticos. Diseñado para funcionar online y offline.">
+    <meta name="keywords" content="Linux, CLI, Bash, Terminal, تعلم لينوكس من الصفر, Ahmad Matar, curso linux gratis, aprender terminal offline">
+    <meta name="author" content="Ahmad Matar">
+    <title>تعلم لينوكس من الصفر - Manual Interactivo de Linux</title>
+    <style>
+        /* VARIABLES DE TEMA OSCURO (POR DEFECTO) */
+        :root {
+            --bg-body: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+            --text-main: #e2e8f0;
+            --bg-header: #111827;
+            --border-header: #1f2937;
+            --bg-nav: #1f2937;
+            --border-nav: #374151;
+            --text-nav: #e5e7eb;
+            --bg-nav-hover: #374151;
+            --bg-card: linear-gradient(135deg, #172033 0%, #162a3d 55%, #132c2e 100%);
+            --bg-card-ex: linear-gradient(135deg, #272014 0%, #16283b 55%, #122b26 100%);
+            --bg-card-com: linear-gradient(135deg, #1e1b4b 0%, #162a3d 55%, #064e3b 100%);
+            --border-card: #2b3b52;
+            --accent-card: #38bdf8;
+            --accent-card-ex: #f59e0b;
+            --accent-card-com: #10b981;
+            --title-card: #f8fafc;
+            --border-title: #3b4f6b;
+            --text-card: #dbeafe;
+            --bg-ex-item: #0f172a;
+            --border-ex-item: #334155;
+            --title-ex: #fbbf24;
+            --bg-code: #273449;
+            --text-code: #fde047;
+            --border-code: #475569;
+            --bg-pre: #090d16;
+            --border-pre: #1e293b;
+        }
+
+        /* VARIABLES DE TEMA CLARO SUAVE (SIN DESLUMBRAR) */
+        body.light-mode {
+            --bg-body: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+            --text-main: #1e293b;
+            --bg-header: #1e293b;
+            --border-header: #334155;
+            --bg-nav: #334155;
+            --border-nav: #475569;
+            --text-nav: #f8fafc;
+            --bg-nav-hover: #475569;
+            --bg-card: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 55%, #dcfce7 100%);
+            --bg-card-ex: linear-gradient(135deg, #fde68a 0%, #bae6fd 55%, #bbf7d0 100%);
+            --bg-card-com: linear-gradient(135deg, #e0e7ff 0%, #bae6fd 55%, #a7f3d0 100%);
+            --border-card: #94a3b8;
+            --accent-card: #0284c7;
+            --accent-card-ex: #d97706;
+            --accent-card-com: #059669;
+            --title-card: #0f172a;
+            --border-title: #64748b;
+            --text-card: #1e293b;
+            --bg-ex-item: rgba(248, 250, 252, 0.85);
+            --border-ex-item: #94a3b8;
+            --title-ex: #b45309;
+            --bg-code: #fef08a;
+            --text-code: #991b1b;
+            --border-code: #eab308;
+            --bg-pre: #1e293b;
+            --border-pre: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: var(--bg-header);
+            color: #f8fafc;
+            padding: 15px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+            border-bottom: 1px solid var(--border-header);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            color: #f8fafc;
+        }
+
+        .offline-badge {
+            display: inline-block;
+            background-color: #10b981;
+            color: #064e3b;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-inline-start: 8px;
+            vertical-align: middle;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            border: none;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        #offline-btn {
+            background-color: #a78bfa;
+            color: #0f172a;
+        }
+        #offline-btn:hover {
+            background-color: #c4b5fd;
+        }
+
+        #donate-btn {
+            background-color: #fbbf24;
+            color: #0f172a;
+        }
+        #donate-btn:hover {
+            background-color: #fcd34d;
+        }
+
+        #theme-toggle {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+        #theme-toggle:hover {
+            background-color: #7dd3fc;
+        }
+
+        #lang-toggle {
+            background-color: #05c46b;
+            color: #0f172a;
+        }
+        #lang-toggle:hover {
+            background-color: #0be881;
+        }
+
+        nav {
+            background-color: var(--bg-nav);
+            text-align: center;
+            margin-top: 12px;
+            border-radius: 6px;
+            padding: 5px;
+            max-width: 1400px;
+            margin-inline: auto;
+            border: 1px solid var(--border-nav);
+        }
+
+        nav a, nav a:visited {
+            display: inline-block;
+            padding: 6px 12px;
+            color: var(--text-nav);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover {
+            background-color: var(--bg-nav-hover);
+            color: #0be881;
+        }
+
+        .workspace-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .manual-column {
+            flex: 1.25;
+            min-width: 0;
+        }
+
+        .terminal-column {
+            flex: 0.75;
+            position: sticky;
+            top: 130px;
+            height: calc(100vh - 150px);
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            border: 1px solid var(--border-card);
+            border-inline-start: 6px solid var(--accent-card);
+            scroll-margin-top: 135px;
+            color: var(--text-card);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .card.exercise-card {
+            background: var(--bg-card-ex);
+            border-inline-start: 6px solid var(--accent-card-ex);
+        }
+
+        .card.community-card {
+            background: var(--bg-card-com);
+            border-inline-start: 6px solid var(--accent-card-com);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--title-card);
+            border-bottom: 2px dashed var(--border-title);
+            padding-bottom: 10px;
+        }
+
+        .card p, .card li {
+            color: var(--text-card);
+        }
+
+        ul, ol {
+            padding-inline-start: 22px;
+        }
+
+        li {
+            margin-bottom: 11px;
+        }
+
+        .exercise-item {
+            background-color: var(--bg-ex-item);
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-ex-item);
+        }
+
+        .exercise-item strong {
+            color: var(--title-ex);
+            font-size: 1.05rem;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .action-box {
+            background-color: var(--bg-ex-item);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-ex-item);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .action-box h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+            color: var(--title-card);
+        }
+
+        .action-box p {
+            margin: 0;
+            font-size: 0.92rem;
+        }
+
+        .box-btn {
+            display: inline-block;
+            text-align: center;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .box-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-share { background-color: #38bdf8; color: #0f172a; }
+        .btn-offline { background-color: #a78bfa; color: #0f172a; }
+        .btn-support { background-color: #fbbf24; color: #0f172a; }
+
+        code {
+            background-color: var(--bg-code);
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: var(--text-code);
+            border: 1px solid var(--border-code);
+        }
+
+        pre {
+            background-color: var(--bg-pre);
+            color: #0be881;
+            padding: 15px;
+            border-radius: 7px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            direction: ltr;
+            text-align: left;
+            border: 1px solid var(--border-pre);
+        }
+
+        .terminal-window {
+            background-color: #090b0e;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid #2c313a;
+            position: relative;
+        }
+
+        .terminal-bar {
+            background-color: #1e242b;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-red { background-color: #ff5f56; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #27c93f; }
+
+        .terminal-title {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+
+        .terminal-body {
+            padding: 15px;
+            flex: 1;
+            overflow-y: auto;
+            color: #e5e7eb;
+            font-size: 14px;
+            cursor: text;
+        }
+
+        .terminal-output div {
+            margin-bottom: 5px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+        }
+
+        .prompt {
+            color: #0be881;
+            font-weight: bold;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        #terminal-input {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .nano-overlay {
+            display: none;
+            position: absolute;
+            inset: 38px 0 0 0;
+            background-color: #111827;
+            z-index: 20;
+            flex-direction: column;
+            color: #f8fafc;
+        }
+
+        .nano-overlay.active {
+            display: flex;
+        }
+
+        .nano-header {
+            background-color: #e2e8f0;
+            color: #0f172a;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #nano-textarea {
+            flex: 1;
+            width: 100%;
+            background-color: #090d16;
+            color: #0be881;
+            border: none;
+            padding: 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        .nano-status {
+            background-color: #1e293b;
+            color: #fde047;
+            padding: 4px 10px;
+            font-size: 12px;
+            min-height: 22px;
+        }
+
+        .nano-shortcuts {
+            background-color: #111827;
+            border-top: 1px solid #334155;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nano-btn {
+            background-color: #273449;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: pointer;
+        }
+
+        .nano-btn:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--bg-header);
+            color: #9ca3af;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-header);
+        }
+
+        @media (max-width: 900px) {
+            .workspace-layout {
+                flex-direction: column;
+            }
+            .terminal-column {
+                position: static;
+                width: 100%;
+                height: 440px;
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <h1>
+                <span data-i18n="main_title">تعلم لينوكس من الصفر - Tutorial de Linux</span>
+                <span class="offline-badge" data-i18n="offline_badge">100% Offline Ready</span>
+            </h1>
+            <div class="header-controls">
+                <button id="offline-btn" class="control-btn" onclick="downloadOfflinePack()" data-i18n="btn_offline_top">📥 Descargar Offline</button>
+                <a id="donate-btn" class="control-btn" href="#comunidad" data-i18n="btn_donate_top">☕ Apoyar</a>
+                <button id="theme-toggle" class="control-btn" onclick="toggleTheme()">☀️ Modo Claro Suave</button>
+                <button id="lang-toggle" class="control-btn" onclick="toggleLanguage()">التبديل إلى العربية</button>
+            </div>
+        </div>
+        <nav>
+            <a href="#intro" data-i18n="nav_intro">Introducción</a>
+            <a href="#basicos" data-i18n="nav_basic">Comandos Básicos</a>
+            <a href="#archivos" data-i18n="nav_files">Operaciones con Archivos</a>
+            <a href="#scripts" data-i18n="nav_scripts">Scripts y Líneas</a>
+            <a href="#editores" data-i18n="nav_editors">Editores y Permisos</a>
+            <a href="#ejercicios" data-i18n="nav_exercises">Ejercicios Prácticos</a>
+            <a href="#comunidad" data-i18n="nav_community">Comunidad y Offline</a>
+        </nav>
+    </header>
+
+    <div class="workspace-layout">
+        <main class="manual-column">
+            <section id="intro" class="card">
+                <h2 data-i18n="intro_title">1. Introducción a la Línea de Comandos (CLI)</h2>
+                <p data-i18n="intro_p1">Bienvenido al manual completo de Linux. La interfaz de línea de comandos (CLI) o terminal es una herramienta poderosa que permite comunicarse directamente con el sistema operativo mediante instrucciones de texto.</p>
+                <p data-i18n="intro_p2">Este manual está diseñado como un único archivo ligero que funciona sin servidores externos: puedes practicar online o guardarlo en un USB o teléfono para estudiar incluso sin conexión a internet.</p>
+            </section>
+
+            <section id="basicos" class="card">
+                <h2 data-i18n="basic_title">2. Comandos Básicos de Navegación y Sistema</h2>
+                <p data-i18n="basic_p1">Estos son los comandos fundamentales para moverte por el sistema y consultar información:</p>
+                <ul>
+                    <li><code dir="ltr">pwd</code> — <span data-i18n="cmd_pwd">Muestra la ruta completa del directorio actual (Print Working Directory).</span></li>
+                    <li><code dir="ltr">ls -la</code> — <span data-i18n="cmd_ls">Lista todos los archivos y carpetas, incluyendo los ocultos y sus permisos.</span></li>
+                    <li><code dir="ltr">cd [ruta]</code> — <span data-i18n="cmd_cd">Cambia de directorio. Usa 'cd ..' para subir un nivel y 'cd ~' para ir al inicio.</span></li>
+                    <li><code dir="ltr">clear</code> — <span data-i18n="cmd_clear">Limpia todo el texto visible en la pantalla de la terminal.</span></li>
+                    <li><code dir="ltr">date</code> — <span data-i18n="cmd_date">Muestra la fecha y hora actuales del sistema.</span></li>
+                    <li><code dir="ltr">whoami</code> — <span data-i18n="cmd_whoami">Muestra el nombre del usuario actual conectado en la sesión.</span></li>
+                </ul>
+            </section>
+
+            <section id="archivos" class="card">
+                <h2 data-i18n="files_title">3. Operaciones con Archivos y Directorios</h2>
+                <p data-i18n="files_p1">Aprende a crear, copiar, mover, buscar, inspeccionar y eliminar archivos:</p>
+                <ul>
+                    <li><code dir="ltr">mkdir [nombre]</code> — <span data-i18n="cmd_mkdir">Crea una nueva carpeta o directorio.</span></li>
+                    <li><code dir="ltr">touch [archivo]</code> — <span data-i18n="cmd_touch">Crea un archivo vacío nuevo o actualiza su fecha de modificación.</span></li>
+                    <li><code dir="ltr">cp [origen] [destino]</code> — <span data-i18n="cmd_cp">Copia un archivo o carpeta a otra ubicación.</span></li>
+                    <li><code dir="ltr">mv [origen] [destino]</code> — <span data-i18n="cmd_mv">Mueve o renombra archivos y directorios.</span></li>
+                    <li><code dir="ltr">rm [archivo]</code> — <span data-i18n="cmd_rm">Elimina un archivo o carpeta.</span></li>
+                    <li><code dir="ltr">cat [archivo]</code> — <span data-i18n="cmd_cat">Muestra todo el contenido de un archivo de texto directamente en la terminal.</span></li>
+                    <li><code dir="ltr">head [archivo]</code> / <code dir="ltr">tail [archivo]</code> — <span data-i18n="cmd_head_tail">Muestra las primeras o últimas líneas de un archivo.</span></li>
+                    <li><code dir="ltr">wc -l [archivo]</code> — <span data-i18n="cmd_wc">Cuenta cuántas líneas tiene un archivo.</span></li>
+                    <li><code dir="ltr">grep "texto" [archivo]</code> — <span data-i18n="cmd_grep">Busca líneas que contengan una palabra o frase dentro de un archivo.</span></li>
+                    <li><code dir="ltr">find . -name "archivo"</code> — <span data-i18n="cmd_find">Busca archivos y carpetas por su nombre dentro del directorio actual.</span></li>
+                </ul>
+            </section>
+
+            <section id="scripts" class="card">
+                <h2 data-i18n="scripts_title">4. Scripts de Shell, Permisos y Cómo Añadir Líneas</h2>
+                <p data-i18n="scripts_p1">Un script de Bash es un archivo ejecutable con comandos. Para ejecutarlo con <code>./script.sh</code> primero debes darle permiso de ejecución con <code>chmod +x script.sh</code>. Para añadir líneas sin borrar lo existente, usa <code>&gt;&gt;</code>.</p>
+                <pre>#!/bin/bash
+# Script funcional de ejemplo
+echo "¡Hola desde mi script en Linux!"
+whoami
+date</pre>
+                <ul>
+                    <li><code dir="ltr">chmod +x script.sh</code> — <span data-i18n="cmd_chmod_x">Otorga permiso de ejecución al script para poder correrlo con ./script.sh.</span></li>
+                    <li><code dir="ltr">./script.sh</code> — <span data-i18n="cmd_run_script">Ejecuta el script (requiere permiso de ejecución con chmod +x).</span></li>
+                    <li><code dir="ltr">bash script.sh</code> — <span data-i18n="cmd_bash_run">Ejecuta el script directamente con el intérprete bash.</span></li>
+                    <li><code dir="ltr">cat &lt;&lt; 'EOF' &gt;&gt; archivo.txt</code> — <span data-i18n="cmd_heredoc">Abre un bloque multilínea usando Enter normal; escribe EOF en una línea nueva para guardar.</span></li>
+                    <li><code dir="ltr">echo "texto" &gt;&gt; archivo.txt</code> — <span data-i18n="cmd_append_echo">Añade una línea nueva al final del archivo sin borrar su contenido anterior.</span></li>
+                    <li><code dir="ltr">echo -e "L1\nL2" &gt;&gt; archivo.txt</code> — <span data-i18n="cmd_multiline_echo">Añade varias líneas separadas por saltos de línea (\n) en una sola orden.</span></li>
+                </ul>
+            </section>
+
+            <section id="editores" class="card">
+                <h2 data-i18n="editors_title">5. Editor Nano en la Terminal</h2>
+                <p data-i18n="editors_p1">Escribe <code>nano nombre_archivo.sh</code> en la terminal de al lado para abrir el editor integrado. Allí puedes escribir varias líneas con Enter, guardar y salir:</p>
+                <ul>
+                    <li><code dir="ltr">nano script.sh</code> — <span data-i18n="cmd_nano">Abre el editor nano para crear o modificar archivos y scripts fácilmente.</span></li>
+                    <li><code dir="ltr">Ctrl + O</code> — <span data-i18n="cmd_nano_save">Guarda los cambios en el archivo (también puedes pulsar el botón "Guardar (Ctrl+O)").</span></li>
+                    <li><code dir="ltr">Ctrl + X</code> — <span data-i18n="cmd_nano_exit">Sale del editor nano y vuelve al prompt de la terminal.</span></li>
+                </ul>
+            </section>
+
+            <section id="ejercicios" class="card exercise-card">
+                <h2 data-i18n="exercises_title">6. Ejercicios Prácticos Guiados (¡Pruébalos en la Terminal!)</h2>
+                <p data-i18n="exercises_p1">Sigue estos ejercicios paso a paso en la terminal vertical para practicar de forma completa:</p>
+
+                <div class="exercise-item">
+                    <strong data-i18n="ex1_title">Ejercicio 1: Crear carpeta y escribir un script funcional dentro de nano</strong>
+                    <p data-i18n="ex1_desc">1) Crea una carpeta 'mis_scripts' y entra en ella. 2) Abre 'nano hola.sh', escribe un script funcional, guárdalo (Ctrl+O) y sal (Ctrl+X). 3) Dale permisos con 'chmod +x hola.sh' y ejecútalo con './hola.sh'.</p>
+                    <pre>mkdir mis_scripts
+cd mis_scripts
+nano hola.sh
+# Dentro de nano escribe:
+#!/bin/bash
+echo "Hola desde nano!"
+whoami
+# Guarda con Ctrl+O y sal con Ctrl+X, luego ejecuta:
+chmod +x hola.sh
+./hola.sh</pre>
+                </div>
+
+                <div class="exercise-item">
+                    <strong data-i18n="ex2_title">Ejercicio 2: Añadir varias líneas y consultar con cat, grep y wc</strong>
+                    <p data-i18n="ex2_desc">Añade varias líneas a 'notas.txt' usando 'cat &lt;&lt; EOF &gt;&gt; notas.txt', cuenta sus líneas con 'wc -l' y busca una palabra con 'grep'.</p>
+                    <pre>cat &lt;&lt; 'EOF' &gt;&gt; notas.txt
+Linux es rápido y estable
+Aprender bash facilita el trabajo diario
+EOF
+cat notas.txt
+wc -l notas.txt
+grep "Linux" notas.txt</pre>
+                </div>
+
+                <div class="exercise-item">
+                    <strong data-i18n="ex3_title">Ejercicio 3: Copiar, renombrar y limpiar archivos</strong>
+                    <p data-i18n="ex3_desc">Copia 'hola.sh' a 'copia_hola.sh', renómbrala con 'mv' a 'saludo_final.sh', lista los archivos y borra el archivo si ya no lo necesitas.</p>
+                    <pre>cp hola.sh copia_hola.sh
+mv copia_hola.sh saludo_final.sh
+ls
+rm saludo_final.sh</pre>
+                </div>
+            </section>
+
+            <section id="comunidad" class="card community-card">
+                <h2 data-i18n="com_title">7. Acceso Sin Internet (Offline), Compartir y Apoyo al Proyecto</h2>
+                <p data-i18n="com_p1">Este curso es 100% gratuito y abierto para que cualquier estudiante pueda aprender Linux sin barreras, tanto en internet como en zonas con conectividad limitada.</p>
+
+                <div class="action-grid">
+                    <div class="action-box">
+                        <div>
+                            <h3 data-i18n="box_off_title">📡 Uso Sin Internet (Offline)</h3>
+                            <p data-i18n="box_off_desc">Descarga esta página completa en un solo archivo HTML ligero (menos de 50 KB). Funciona sin Wi-Fi ni datos móviles en cualquier ordenador o teléfono; ideal para compartir por USB o Bluetooth.</p>
+                        </div>
+                        <button type="button" class="box-btn btn-offline" onclick="downloadOfflinePack()" data-i18n="box_off_btn">📥 Descargar Curso Completo (.html)</button>
+                    </div>
+
+                    <div class="action-box">
+                        <div>
+                            <h3 data-i18n="box_share_title">🌍 Comparte con Compañeros y Redes</h3>
+                            <p data-i18n="box_share_desc">Ayuda a que más estudiantes descubran este manual bilingüe compartiendo el enlace en grupos de estudio, universidades o redes sociales.</p>
+                        </div>
+                        <button type="button" class="box-btn btn-share" onclick="shareCourse()" id="share-btn" data-i18n="box_share_btn">🔗 Copiar Enlace / Compartir</button>
+                    </div>
+
+                    <div class="action-box">
+                        <div>
+                            <h3 data-i18n="box_sup_title">☕ Apoya el Proyecto / Material Extra</h3>
+                            <p data-i18n="box_sup_desc">Si este curso gratuito te ayuda a aprender o enseñar, puedes apoyar su mantenimiento o descargar una hoja de referencia rápida (Chuleta Bash) para imprimir.</p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <button type="button" class="box-btn btn-support" onclick="downloadCheatSheet()" data-i18n="box_cheat_btn">📄 Descargar Chuleta Rápida (.txt)</button>
+                            <a href="https://ko-fi.com" target="_blank" rel="noopener" class="box-btn btn-support" style="background-color: #f97316; color: #fff;" data-i18n="box_don_btn">❤️ Apoyar a Ahmad Matar</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="terminal-column">
+            <div class="terminal-window" onclick="if(!nanoState.active) document.getElementById('terminal-input').focus()">
+                <div class="terminal-bar">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                    <span class="terminal-title" id="terminal-bar-title">estudiante@linux-cli:~ (bash)</span>
+                </div>
+
+                <div class="nano-overlay" id="nano-overlay">
+                    <div class="nano-header">
+                        <span id="nano-filename">GNU nano — archivo.sh</span>
+                        <span id="nano-mode-label">Editor</span>
+                    </div>
+                    <textarea id="nano-textarea" spellcheck="false"></textarea>
+                    <div class="nano-status" id="nano-status"></div>
+                    <div class="nano-shortcuts">
+                        <button type="button" class="nano-btn" onclick="saveNanoFile()">💾 Guardar (Ctrl+O)</button>
+                        <button type="button" class="nano-btn" onclick="exitNanoFile()">🚪 Salir (Ctrl+X)</button>
+                    </div>
+                </div>
+
+                <div class="terminal-body" id="terminal-body">
+                    <div class="terminal-output" id="terminal-output"><div style="color: rgb(11, 232, 129);">Bienvenido a la terminal Linux CLI — Autor: Ahmad Matar (2026).</div><div style="color: rgb(230, 230, 230);">Escribe 'help' para ver todos los comandos (incluye 'nano', 'chmod +x', './script.sh', 'cp', 'mv', 'grep', 'wc -l').</div><div style="color: rgb(230, 230, 230);"></div></div>
+                    <div class="terminal-input-line">
+                        <span class="prompt" id="terminal-prompt">estudiante@linux:~$</span>
+                        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" autofocus="">
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p data-i18n="footer_text">2026 © Ahmad Matar — تعلم لينوكس من الصفر. Licencia educativa abierta para aprender online y offline.</p>
+    </footer>
+
+    <script>
+        /* --- SISTEMA DE TRADUCCIÓN (ESPAÑOL / ÁRABE) --- */
+        const translations = {
+            es: {
+                main_title: "تعلم لينوكس من الصفر - Tutorial de Linux",
+                offline_badge: "100% Funciona Sin Internet",
+                btn_offline_top: "📥 Descargar Offline",
+                btn_donate_top: "☕ Apoyar",
+                nav_intro: "Introducción",
+                nav_basic: "Comandos Básicos",
+                nav_files: "Operaciones con Archivos",
+                nav_scripts: "Scripts y Líneas",
+                nav_editors: "Editores y Permisos",
+                nav_exercises: "Ejercicios Prácticos",
+                nav_community: "Comunidad y Offline",
+                intro_title: "1. Introducción a la Línea de Comandos (CLI)",
+                intro_p1: "Bienvenido al manual completo de Linux. La interfaz de línea de comandos (CLI) o terminal es una herramienta poderosa que permite comunicarse directamente con el sistema operativo mediante instrucciones de texto.",
+                intro_p2: "Este manual está diseñado como un único archivo ligero que funciona sin servidores externos: puedes practicar online o guardarlo en un USB o teléfono para estudiar incluso sin conexión a internet.",
+                basic_title: "2. Comandos Básicos de Navegación y Sistema",
+                basic_p1: "Estos son los comandos fundamentales para moverte por el sistema y consultar información:",
+                cmd_pwd: "Muestra la ruta completa del directorio actual (Print Working Directory).",
+                cmd_ls: "Lista todos los archivos y carpetas, incluyendo los ocultos y sus permisos.",
+                cmd_cd: "Cambia de directorio. Usa 'cd ..' para subir un nivel y 'cd ~' para ir al inicio.",
+                cmd_clear: "Limpia todo el texto visible en la pantalla de la terminal.",
+                cmd_date: "Muestra la fecha y hora actuales del sistema.",
+                cmd_whoami: "Muestra el nombre del usuario actual conectado en la sesión.",
+                files_title: "3. Operaciones con Archivos y Directorios",
+                files_p1: "Aprende a crear, copiar, mover, buscar, inspeccionar y eliminar archivos:",
+                cmd_mkdir: "Crea una nueva carpeta o directorio.",
+                cmd_touch: "Crea un archivo vacío nuevo o actualiza su fecha de modificación.",
+                cmd_cp: "Copia un archivo o carpeta a otra ubicación.",
+                cmd_mv: "Mueve o renombra archivos y directorios.",
+                cmd_rm: "Elimina un archivo o carpeta.",
+                cmd_cat: "Muestra todo el contenido de un archivo de texto directamente en la terminal.",
+                cmd_head_tail: "Muestra las primeras o últimas líneas de un archivo.",
+                cmd_wc: "Cuenta cuántas líneas tiene un archivo.",
+                cmd_grep: "Busca líneas que contengan una palabra o frase dentro de un archivo.",
+                cmd_find: "Busca archivos y carpetas por su nombre dentro del directorio actual.",
+                scripts_title: "4. Scripts de Shell, Permisos y Cómo Añadir Líneas",
+                scripts_p1: "Un script de Bash es un archivo ejecutable con comandos. Para ejecutarlo con './script.sh' primero debes darle permiso de ejecución con 'chmod +x script.sh'. Para añadir líneas sin borrar lo existente, usa '>>'.",
+                cmd_chmod_x: "Otorga permiso de ejecución al script para poder correrlo con ./script.sh.",
+                cmd_run_script: "Ejecuta el script (requiere permiso de ejecución con chmod +x).",
+                cmd_bash_run: "Ejecuta el script directamente con el intérprete bash.",
+                cmd_heredoc: "Abre un bloque multilínea usando Enter normal; escribe EOF en una línea nueva para guardar.",
+                cmd_append_echo: "Añade una línea nueva al final del archivo sin borrar su contenido anterior.",
+                cmd_multiline_echo: "Añade varias líneas separadas por saltos de línea (\\n) en una sola orden.",
+                editors_title: "5. Editor Nano en la Terminal",
+                editors_p1: "Escribe 'nano nombre_archivo.sh' en la terminal de al lado para abrir el editor integrado. Allí puedes escribir varias líneas con Enter, guardar y salir:",
+                cmd_nano: "Abre el editor nano para crear o modificar archivos y scripts fácilmente.",
+                cmd_nano_save: "Guarda los cambios en el archivo (también puedes pulsar el botón 'Guardar (Ctrl+O)').",
+                cmd_nano_exit: "Sale del editor nano y vuelve al prompt de la terminal.",
+                exercises_title: "6. Ejercicios Prácticos Guiados (¡Pruébalos en la Terminal!)",
+                exercises_p1: "Sigue estos ejercicios paso a paso en la terminal vertical para practicar de forma completa:",
+                ex1_title: "Ejercicio 1: Crear carpeta y escribir un script funcional dentro de nano",
+                ex1_desc: "1) Crea una carpeta 'mis_scripts' y entra en ella. 2) Abre 'nano hola.sh', escribe un script funcional, guárdalo (Ctrl+O) y sal (Ctrl+X). 3) Dale permisos con 'chmod +x hola.sh' y ejecútalo con './hola.sh'.",
+                ex2_title: "Ejercicio 2: Añadir varias líneas y consultar con cat, grep y wc",
+                ex2_desc: "Añade varias líneas a 'notas.txt' usando 'cat << EOF >> notas.txt', cuenta sus líneas con 'wc -l' y busca una palabra con 'grep'.",
+                ex3_title: "Ejercicio 3: Copiar, renombrar y limpiar archivos",
+                ex3_desc: "Copia 'hola.sh' a 'copia_hola.sh', renómbrala con 'mv' a 'saludo_final.sh', lista los archivos y borra el archivo si ya no lo necesitas.",
+                com_title: "7. Acceso Sin Internet (Offline), Compartir y Apoyo al Proyecto",
+                com_p1: "Este curso es 100% gratuito y abierto para que cualquier estudiante pueda aprender Linux sin barreras, tanto en internet como en zonas con conectividad limitada.",
+                box_off_title: "📡 Uso Sin Internet (Offline)",
+                box_off_desc: "Descarga esta página completa en un solo archivo HTML ligero (menos de 50 KB). Funciona sin Wi-Fi ni datos móviles en cualquier ordenador o teléfono; ideal para compartir por USB o Bluetooth.",
+                box_off_btn: "📥 Descargar Curso Completo (.html)",
+                box_share_title: "🌍 Comparte con Compañeros y Redes",
+                box_share_desc: "Ayuda a que más estudiantes descubran este manual bilingüe compartiendo el enlace en grupos de estudio, universidades o redes sociales.",
+                box_share_btn: "🔗 Copiar Enlace / Compartir",
+                box_sup_title: "☕ Apoya el Proyecto / Material Extra",
+                box_sup_desc: "Si este curso gratuito te ayuda a aprender o enseñar, puedes apoyar su mantenimiento o descargar una hoja de referencia rápida (Chuleta Bash) para imprimir.",
+                box_cheat_btn: "📄 Descargar Chuleta Rápida (.txt)",
+                box_don_btn: "❤️ Apoyar a Ahmad Matar",
+                footer_text: "2026 © Ahmad Matar — تعلم لينوكس من الصفر. Licencia educativa abierta para aprender online y offline."
+            },
+            ar: {
+                main_title: "تعلم لينوكس من الصفر",
+                offline_badge: "يعمل 100% بدون إنترنت",
+                btn_offline_top: "📥 تحميل بدون إنترنت",
+                btn_donate_top: "☕ دعم المشروع",
+                nav_intro: "مقدمة",
+                nav_basic: "الأوامر الأساسية",
+                nav_files: "إدارة الملفات",
+                nav_scripts: "السكربتات والأسطر",
+                nav_editors: "المحرر والصلاحيات",
+                nav_exercises: "تمارين عملية",
+                nav_community: "المجتمع وبدون إنترنت",
+                intro_title: "1. مقدمة إلى واجهة سطر الأوامر (CLI)",
+                intro_p1: "مرحبًا بك في الدليل الشامل لتعلم لينوكس. تعد واجهة سطر الأوامر (CLI) أو الطرفية أداة قوية تتيح لك التواصل مباشرة مع نظام التشغيل عبر الأوامر النصية.",
+                intro_p2: "تم تصميم هذا الدليل كملف واحد خفيف يعمل بدون خوادم خارجية: يمكنك التدرب عبر الإنترنت أو حفظه على ذاكرة USB أو الهاتف للدراسة حتى في حالة انقطاع الإنترنت.",
+                basic_title: "2. الأوامر الأساسية للتنقل والنظام",
+                basic_p1: "هذه هي الأوامر الجوهرية للتنقل داخل النظام واستعراض المعلومات:",
+                cmd_pwd: "يعرض المسار الكامل للمجلد الحالي الذي تتواجد فيه.",
+                cmd_ls: "يعرض قائمة بجميع الملفات والمجلدات، بما في ذلك الملفات المخفية والصلاحيات.",
+                cmd_cd: "يغير المجلد الحالي. استخدم 'cd ..' للرجوع خطوة للخلف و 'cd ~' للعودة للمجلد الرئيسي.",
+                cmd_clear: "يمسح جميع النصوص المعروضة وينظف شاشة الطرفية.",
+                cmd_date: "يعرض التاريخ والوقت الحاليين للنظام.",
+                cmd_whoami: "يعرض اسم المستخدم الحالي المسجل في الجلسة.",
+                files_title: "3. العمليات على الملفات والمجلدات",
+                files_p1: "تعلم كيفية إنشاء ونسخ ونقل والبحث وعرض وحذف الملفات:",
+                cmd_mkdir: "ينشئ مجلدًا جديدًا.",
+                cmd_touch: "ينشئ ملفًا فارغًا جديدًا أو يحدث تاريخ تعديله.",
+                cmd_cp: "ينسخ ملفًا أو مجلدًا إلى موقع آخر.",
+                cmd_mv: "ينقل الملفات والمجلدات أو يعيد تسميتها.",
+                cmd_rm: "يحذف ملفًا أو مجلدًا.",
+                cmd_cat: "يعرض محتوى الملف النصي بالكامل مباشرة داخل الطرفية.",
+                cmd_head_tail: "يعرض الأسطر الأولى أو الأخيرة من الملف.",
+                cmd_wc: "يحسب عدد الأسطر داخل الملف.",
+                cmd_grep: "يبحث عن الأسطر التي تحتوي على كلمة أو عبارة داخل ملف.",
+                cmd_find: "يبحث عن الملفات والمجلدات بالاسم داخل المسار الحالي.",
+                scripts_title: "4. سكربتات الشل والصلاحيات وكيفية إضافة الأسطر",
+                scripts_p1: "سكربت Bash هو ملف أوامر قابل للتنفيذ. لتشغيله عبر './script.sh' يجب أولاً منحه صلاحية التنفيذ بالأمر 'chmod +x script.sh'. لإضافة أسطر دون حذف السابق استخدم '>>'.",
+                cmd_chmod_x: "يمنح صلاحية التنفيذ للسكربت لتشغيله بالأمر ./script.sh.",
+                cmd_run_script: "يشغل السكربت (يتطلب صلاحية التنفيذ عبر chmod +x).",
+                cmd_bash_run: "يشغل السكربت مباشرة عبر مفسر bash.",
+                cmd_heredoc: "يفتح كتلة متعددة الأسطر باستخدام Enter العادي؛ اكتب EOF في سطر جديد للحفظ.",
+                cmd_append_echo: "يضيف سطرًا جديدًا في نهاية الملف دون حذف الأسطر السابقة.",
+                cmd_multiline_echo: "يضيف عدة أسطر مفصولة بأسطر جديدة (\\n) في أمر واحد.",
+                editors_title: "5. محرر Nano داخل الطرفية",
+                editors_p1: "اكتب 'nano اسم_الملف.sh' في الطرفية الجانبية لفتح المحرر المدمج، حيث يمكنك كتابة عدة أسطر بـ Enter ثم الحفظ والخروج:",
+                cmd_nano: "يفتح محرر nano لإنشاء أو تعديل الملفات والسكربتات بسهولة.",
+                cmd_nano_save: "يحفظ التعديلات في الملف (يمكنك أيضًا الضغط على زر 'Guardar (Ctrl+O)').",
+                cmd_nano_exit: "يخرج من محرر nano ويعود إلى سطر أوامر الطرفية.",
+                exercises_title: "6. تمارين عملية موجهة (جربها في الطرفية!)",
+                exercises_p1: "اتبع هذه التمارين خطوة بخطوة في الطرفية العمودية لتطبيق كل ما تعلمته:",
+                ex1_title: "التمرين 1: إنشاء مجلد وكتابة سكربت عملي داخل nano",
+                ex1_desc: "1) أنشئ مجلدًا باسم 'mis_scripts' وادخل إليه. 2) افتح 'nano hola.sh' واكتب سكربتًا عمليًا، واحفظه (Ctrl+O) واخرج (Ctrl+X). 3) أعطه صلاحية التنفيذ بـ 'chmod +x hola.sh' وشغله بـ './hola.sh'.",
+                ex2_title: "التمرين 2: إضافة عدة أسطر والفحص بـ cat و grep و wc",
+                ex2_desc: "أضف عدة أسطر إلى 'notas.txt' عبر 'cat << EOF >> notas.txt'، واحسب عدد الأسطر بـ 'wc -l' وابحث عن كلمة بـ 'grep'.",
+                ex3_title: "التمرين 3: نسخ وإعادة تسمية وتنظيف الملفات",
+                ex3_desc: "انسخ 'hola.sh' إلى 'copia_hola.sh'، وأعد تسميتها بـ 'mv' إلى 'saludo_final.sh'، واعرض الملفات ثم احذف الملف إذا لم تعد بحاجة إليه.",
+                com_title: "7. العمل بدون إنترنت (Offline)، المشاركة ودعم المشروع",
+                com_p1: "هذه الدورة مجانية ومفتوحة 100% ليتمكن أي طالب من تعلم لينوكس دون عوائق، سواء عبر الإنترنت أو في المناطق ذات الاتصال المحدود.",
+                box_off_title: "📡 العمل بدون إنترنت (Offline)",
+                box_off_desc: "حمّل هذه الصفحة كاملة في ملف HTML واحد خفيف (أقل من 50 كيلوبايت). يعمل بدون Wi-Fi أو بيانات على أي حاسوب أو هاتف، ومثالي للمشاركة عبر USB أو البلوتوث.",
+                box_off_btn: "📥 تحميل الدورة الكاملة (.html)",
+                box_share_title: "🌍 شارك مع الزملاء والشبكات",
+                box_share_desc: "ساعد المزيد من الطلاب على اكتشاف هذا الدليل ثنائي اللغة بمشاركة الرابط في مجموعات الدراسة والجامعات ومنصات التواصل.",
+                box_share_btn: "🔗 نسخ الرابط / مشاركة",
+                box_sup_title: "☕ ادعم المشروع / ملخص الأوامر",
+                box_sup_desc: "إذا ساعدتك هذه الدورة المجانية في التعلم أو التعليم، يمكنك دعم استمرارها أو تحميل ملخص الأوامر السريع للطباعة.",
+                box_cheat_btn: "📄 تحميل ملخص الأوامر (.txt)",
+                box_don_btn: "❤️ دعم Ahmad Matar",
+                footer_text: "2026 © Ahmad Matar — تعلم لينوكس من الصفر. رخصة تعليمية مفتوحة للتعلم عبر الإنترنت وبدونه."
+            }
+        };
+
+        /* --- FUNCIONES DE DESCARGA OFFLINE Y COMPARTIR --- */
+        function downloadOfflinePack() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'aprender-linux-desde-cero-offline.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadCheatSheet() {
+            const content = [
+                "============================================================",
+                "تعلم لينوكس من الصفر — CHULETA RÁPIDA DE LINUX CLI",
+                "Autor: Ahmad Matar | Año: 2026 | Uso libre Online & Offline",
+                "============================================================",
+                "",
+                "1. NAVEGACIÓN Y SISTEMA / التنقل والنظام",
+                "  pwd             -> Ruta actual / المسار الحالي",
+                "  ls -la          -> Listar archivos y permisos / عرض الملفات والصلاحيات",
+                "  cd <carpeta>    -> Entrar en carpeta / الدخول إلى مجلد",
+                "  cd ..           -> Subir un nivel / الرجوع خطوة للخلف",
+                "  whoami          -> Usuario actual / اسم المستخدم",
+                "  date            -> Fecha y hora / التاريخ والوقت",
+                "  clear           -> Limpiar pantalla / مسح الشاشة",
+                "",
+                "2. ARCHIVOS Y DIRECTORIOS / الملفات والمجلدات",
+                "  mkdir <nombre>  -> Crear carpeta / إنشاء مجلد",
+                "  touch <archivo> -> Crear archivo vacío / إنشاء ملف فارغ",
+                "  cp <src> <dst>  -> Copiar / نسخ",
+                "  mv <src> <dst>  -> Mover o renombrar / نقل أو إعادة تسمية",
+                "  rm -rf <nombre> -> Eliminar / حذف",
+                "  cat <archivo>   -> Leer todo el archivo / قراءة الملف كاملاً",
+                "  head / tail     -> Primeras / últimas líneas / الأسطر الأولى أو الأخيرة",
+                "  wc -l <archivo> -> Contar líneas / حساب عدد الأسطر",
+                "  grep \"txt\" arch -> Buscar palabra / البحث عن نص",
+                "",
+                "3. SCRIPTS, PERMISOS Y EDITOR NANO / السكربتات والصلاحيات",
+                "  nano script.sh  -> Editar archivo (Ctrl+O guardar, Ctrl+X salir)",
+                "  chmod +x sc.sh  -> Dar permiso de ejecución / منح صلاحية التنفيذ",
+                "  ./script.sh     -> Ejecutar script / تشغيل السكربت",
+                "  echo \"x\" >> f   -> Añadir línea sin borrar / إضافة سطر في النهاية",
+                "  cat << 'EOF' >> f -> Bloque multilínea hasta escribir EOF",
+                "============================================================"
+            ].join("\n");
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'chuleta-linux-cli-ahmad-matar.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function shareCourse() {
+            const shareUrl = window.location.href;
+            const shareBtn = document.getElementById('share-btn');
+            if (navigator.share) {
+                navigator.share({
+                    title: 'تعلم لينوكس من الصفر - Tutorial Interactivo de Linux',
+                    text: 'Aprende Linux desde cero en Español y Árabe con terminal interactiva (funciona online y offline).',
+                    url: shareUrl
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    const original = shareBtn.textContent;
+                    shareBtn.textContent = currentLang === 'ar' ? '✅ تم نسخ الرابط!' : '✅ ¡Enlace copiado!';
+                    setTimeout(() => { shareBtn.textContent = original; }, 2500);
+                });
+            }
+        }
+
+        /* --- MENSAJES BILINGÜES DE LA TERMINAL --- */
+        const terminalMessages = {
+            es: {
+                welcome: "Bienvenido a la terminal Linux CLI — Autor: Ahmad Matar (2026).",
+                helpHint: "Escribe 'help' para ver todos los comandos (incluye 'nano', 'chmod +x', './script.sh', 'cp', 'mv', 'grep', 'wc -l').",
+                helpTitle: "Comandos disponibles:",
+                h_pwd: "  pwd                        - Directorio actual",
+                h_ls: "  ls [-la]                   - Listar archivos y carpetas",
+                h_cd: "  cd <carpeta>               - Cambiar carpeta ('cd ..' volver, 'cd ~' inicio)",
+                h_mkdir: "  mkdir <nombre>             - Crear carpeta",
+                h_touch: "  touch <archivo>            - Crear archivo vacío",
+                h_nano: "  nano <archivo>             - Abrir editor nano (Ctrl+O guardar, Ctrl+X salir)",
+                h_chmod: "  chmod +x <script>          - Dar permiso de ejecución a un script",
+                h_run: "  ./<script> o bash <script> - Ejecutar un script",
+                h_heredoc: "  cat << 'EOF' >> arch.txt   - Añadir bloque multilínea (termina con EOF)",
+                h_echo_app: '  echo "txt" >> arch.txt     - Añadir línea al archivo',
+                h_cat: "  cat <archivo>              - Ver contenido completo",
+                h_head_tail: "  head / tail <archivo>      - Ver primeras / últimas líneas",
+                h_wc: "  wc -l <archivo>            - Contar líneas de un archivo",
+                h_grep: '  grep "palabra" <archivo>   - Buscar palabra en un archivo',
+                h_find: "  find . -name <patron>      - Buscar archivos por nombre",
+                h_cp_mv: "  cp / mv <origen> <destino> - Copiar / Mover o renombrar",
+                h_rm: "  rm [-rf] <nombre>          - Eliminar archivo o carpeta",
+                h_whoami_date: "  whoami / date / clear      - Usuario / Fecha / Limpiar pantalla",
+                emptyDir: "(directorio vacío)",
+                mkdirMissing: "mkdir: falta el nombre de la carpeta",
+                mkdirExists: (name) => `mkdir: '${name}' ya existe`,
+                mkdirCreated: (name) => `Carpeta '${name}' creada.`,
+                touchMissing: "touch: falta el nombre del archivo",
+                touchCreated: (name) => `Archivo '${name}' creado.`,
+                nanoMissing: "nano: indica el nombre del archivo (ej: nano hola.sh)",
+                nanoSaved: (name) => `[ Guardado '${name}' ]`,
+                nanoClosed: (name) => `Saliendo de nano ('${name}').`,
+                chmodMissing: "chmod: indica permisos y archivo (ej: chmod +x hola.sh)",
+                chmodNotFound: (name) => `chmod: no se puede acceder a '${name}': No existe`,
+                chmodDone: (name, exec) => `Permisos actualizados en '${name}' (${exec ? 'ejecutable +x' : 'actualizado'}).`,
+                runNotFound: (name) => `bash: ${name}: No existe el archivo o directorio`,
+                runNotExec: (name) => `bash: ./${name}: Permiso denegado. Usa primero: chmod +x ${name}`,
+                appendedLine: (file) => `Línea(s) añadida(s) a '${file}'.`,
+                overwrittenLine: (file) => `Archivo '${file}' sobrescrito.`,
+                fileMissing: (cmd) => `${cmd}: especifica un archivo`,
+                fileNotFound: (cmd, name) => `${cmd}: ${name}: No existe`,
+                isDirError: (cmd, name) => `${cmd}: ${name}: Es un directorio`,
+                cpMissing: "cp: falta origen o destino (ej: cp hola.sh copia.sh)",
+                mvMissing: "mv: falta origen o destino (ej: mv a.txt b.txt)",
+                cpDone: (src, dst) => `Copiado '${src}' -> '${dst}'.`,
+                mvDone: (src, dst) => `Movido/renombrado '${src}' -> '${dst}'.`,
+                rmMissing: "rm: falta el nombre del archivo o carpeta",
+                rmNotFound: (name) => `rm: '${name}': No existe`,
+                rmDeleted: (name) => `'${name}' eliminado.`,
+                cdRoot: "Ya estás en el directorio raíz (~).",
+                cdNotFound: (name) => `bash: cd: ${name}: No existe el directorio`,
+                notFound: (cmd) => `bash: ${cmd}: orden no encontrada. Escribe 'help'.`
+            },
+            ar: {
+                welcome: "مرحبًا بك في طرفية لينوكس — إعداد: Ahmad Matar (2026).",
+                helpHint: "اكتب 'help' لعرض جميع الأوامر (يشمل 'nano' و 'chmod +x' و './script.sh' و 'cp' و 'mv' و 'grep' و 'wc -l').",
+                helpTitle: "الأوامر المتاحة:",
+                h_pwd: "  pwd                        - عرض المسار الحالي",
+                h_ls: "  ls [-la]                   - عرض الملفات والمجلدات",
+                h_cd: "  cd <carpeta>               - الانتقال لمجلد ('cd ..' للرجوع، 'cd ~' للرئيسية)",
+                h_mkdir: "  mkdir <nombre>             - إنشاء مجلد جديد",
+                h_touch: "  touch <archivo>            - إنشاء ملف فارغ",
+                h_nano: "  nano <archivo>             - فتح محرر nano (Ctrl+O حفظ، Ctrl+X خروج)",
+                h_chmod: "  chmod +x <script>          - منح صلاحية التنفيذ لسكربت",
+                h_run: "  ./<script> أو bash <script> - تشغيل سكربت",
+                h_heredoc: "  cat << 'EOF' >> arch.txt   - إضافة عدة أسطر (تنتهي بـ EOF)",
+                h_echo_app: '  echo "txt" >> arch.txt     - إضافة سطر إلى ملف',
+                h_cat: "  cat <archivo>              - عرض محتوى الملف كاملاً",
+                h_head_tail: "  head / tail <archivo>      - عرض الأسطر الأولى أو الأخيرة",
+                h_wc: "  wc -l <archivo>            - حساب عدد أسطر الملف",
+                h_grep: '  grep "palabra" <archivo>   - البحث عن كلمة داخل ملف',
+                h_find: "  find . -name <patron>      - البحث عن ملفات بالاسم",
+                h_cp_mv: "  cp / mv <origen> <destino> - نسخ / نقل أو إعادة تسمية",
+                h_rm: "  rm [-rf] <nombre>          - حذف ملف أو مجلد",
+                h_whoami_date: "  whoami / date / clear      - المستخدم / التاريخ / مسح الشاشة",
+                emptyDir: "(المجلد فارغ)",
+                mkdirMissing: "mkdir: يرجى تحديد اسم المجلد",
+                mkdirExists: (name) => `mkdir: المجلد '${name}' موجود بالفعل`,
+                mkdirCreated: (name) => `تم إنشاء المجلد '${name}'.`,
+                touchMissing: "touch: يرجى تحديد اسم الملف",
+                touchCreated: (name) => `تم إنشاء الملف '${name}'.`,
+                nanoMissing: "nano: يرجى تحديد اسم الملف (مثال: nano hola.sh)",
+                nanoSaved: (name) => `[ تم حفظ '${name}' ]`,
+                nanoClosed: (name) => `تم الخروج من nano ('${name}').`,
+                chmodMissing: "chmod: يرجى تحديد الصلاحية والملف (مثال: chmod +x hola.sh)",
+                chmodNotFound: (name) => `chmod: لا يمكن الوصول إلى '${name}': غير موجود`,
+                chmodDone: (name, exec) => `تم تحديث صلاحيات '${name}' (${exec ? 'قابل للتنفيذ +x' : 'محدث'}).`,
+                runNotFound: (name) => `bash: ${name}: الملف أو المجلد غير موجود`,
+                runNotExec: (name) => `bash: ./${name}: الصلاحية مرفوضة. استخدم أولاً: chmod +x ${name}`,
+                appendedLine: (file) => `تمت إضافة السطر/الأسطر إلى '${file}'.`,
+                overwrittenLine: (file) => `تم استبدال محتوى '${file}'.`,
+                fileMissing: (cmd) => `${cmd}: يرجى تحديد اسم الملف`,
+                fileNotFound: (cmd, name) => `${cmd}: ${name}: الملف غير موجود`,
+                isDirError: (cmd, name) => `${cmd}: ${name}: هذا مجلد وليس ملفًا`,
+                cpMissing: "cp: يرجى تحديد المصدر والوجهة (مثال: cp hola.sh copia.sh)",
+                mvMissing: "mv: يرجى تحديد المصدر والوجهة (مثال: mv a.txt b.txt)",
+                cpDone: (src, dst) => `تم نسخ '${src}' -> '${dst}'.`,
+                mvDone: (src, dst) => `تم نقل/إعادة تسمية '${src}' -> '${dst}'.`,
+                rmMissing: "rm: يرجى تحديد اسم الملف أو المجلد",
+                rmNotFound: (name) => `rm: '${name}': غير موجود`,
+                rmDeleted: (name) => `تم حذف '${name}'.`,
+                cdRoot: "أنت بالفعل في المجلد الرئيسي (~).",
+                cdNotFound: (name) => `bash: cd: ${name}: المجلد غير موجود`,
+                notFound: (cmd) => `bash: ${cmd}: الأمر غير معروف. اكتب 'help'.`
+            }
+        };
+
+        let currentLang = 'es';
+        let isLightMode = false;
+
+        function updateHeaderButtons() {
+            const langBtn = document.getElementById('lang-toggle');
+            langBtn.textContent = currentLang === 'es' ? 'التبديل إلى العربية' : 'Cambiar a Español';
+
+            const themeBtn = document.getElementById('theme-toggle');
+            if (currentLang === 'es') {
+                themeBtn.textContent = isLightMode ? '🌙 Modo Oscuro' : '☀️ Modo Claro Suave';
+            } else {
+                themeBtn.textContent = isLightMode ? '🌙 الوضع الداكن' : '☀️ الوضع الفاتح المريح';
+            }
+        }
+
+        function toggleTheme() {
+            isLightMode = !isLightMode;
+            document.body.classList.toggle('light-mode', isLightMode);
+            updateHeaderButtons();
+        }
+
+        function printToTerminal(text, color = '#e6e6e6') {
+            const line = document.createElement('div');
+            line.style.color = color;
+            line.textContent = text;
+            terminalOutput.appendChild(line);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        function initTerminalBanner() {
+            const msg = terminalMessages[currentLang];
+            terminalOutput.innerHTML = '';
+            printToTerminal(msg.welcome, '#0be881');
+            printToTerminal(msg.helpHint, '#e6e6e6');
+            printToTerminal('', '#e6e6e6');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'ar' : 'es';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    element.textContent = translations[currentLang][key];
+                }
+            });
+
+            updateHeaderButtons();
+
+            const notice = currentLang === 'ar'
+                ? "--- تم تغيير لغة الطرفية إلى العربية ---"
+                : "--- Idioma de la terminal cambiado a Español ---";
+            printToTerminal(notice, '#e5c07b');
+        }
+
+        /* --- SISTEMA DE ARCHIVOS Y TERMINAL INTERACTIVA --- */
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalPrompt = document.getElementById('terminal-prompt');
+        const terminalBody = document.getElementById('terminal-body');
+        const terminalBarTitle = document.getElementById('terminal-bar-title');
+
+        const nanoOverlay = document.getElementById('nano-overlay');
+        const nanoFilenameEl = document.getElementById('nano-filename');
+        const nanoTextarea = document.getElementById('nano-textarea');
+        const nanoStatus = document.getElementById('nano-status');
+
+        let currentPath = ['home', 'estudiante'];
+        let multilineState = null;
+        let commandHistory = [];
+        let historyIndex = -1;
+        let nanoState = { active: false, fileName: '', dirObj: null, executable: false };
+
+        function createFileNode(content = '', executable = false) {
+            return { type: 'file', content: content, executable: executable };
+        }
+
+        const fileSystem = {
+            'home/estudiante': {
+                type: 'dir',
+                items: {
+                    'bienvenida.txt': createFileNode('Ahmad Matar — تعلم لينوكس من الصفر (2026)', false),
+                    'notas_linux.txt': createFileNode('Comandos clave: pwd, ls, cd, mkdir, nano, chmod +x, ./script.sh', false),
+                    'script.sh': createFileNode('#!/bin/bash\necho "Script ejecutado correctamente"\nwhoami', true),
+                    'proyectos': { type: 'dir', items: {} }
+                }
+            }
+        };
+
+        function getCurrentDirObj() {
+            const pathStr = currentPath.join('/');
+            if (fileSystem[pathStr]) return fileSystem[pathStr];
+            const parts = pathStr.split('/');
+            let current = fileSystem['home/estudiante'];
+            for (let i = 2; i < parts.length; i++) {
+                if (current.items[parts[i]] && current.items[parts[i]].type === 'dir') {
+                    current = current.items[parts[i]];
+                }
+            }
+            return current;
+        }
+
+        function getFileContent(entry) {
+            if (!entry) return '';
+            if (typeof entry === 'string') return entry;
+            return entry.content || '';
+        }
+
+        function isFileExecutable(entry) {
+            if (!entry || typeof entry === 'string') return false;
+            return Boolean(entry.executable);
+        }
+
+        function resolveTargetPath(targetStr, currentDir) {
+            if (!targetStr) return null;
+            if (targetStr.includes('/')) {
+                const parts = targetStr.split('/');
+                const fileName = parts.pop();
+                let dirCursor = currentDir;
+                for (const folder of parts) {
+                    if (folder === '' || folder === '.') continue;
+                    if (dirCursor.items && dirCursor.items[folder] && dirCursor.items[folder].type === 'dir') {
+                        dirCursor = dirCursor.items[folder];
+                    } else {
+                        return null;
+                    }
+                }
+                return { dir: dirCursor, name: fileName };
+            }
+            return { dir: currentDir, name: targetStr };
+        }
+
+        function updatePrompt() {
+            let displayPath = currentPath.join('/');
+            if (displayPath === 'home/estudiante') {
+                displayPath = '~';
+            } else if (displayPath.startsWith('home/estudiante/')) {
+                displayPath = '~/' + displayPath.slice(16);
+            } else {
+                displayPath = '/' + displayPath;
+            }
+            terminalBarTitle.textContent = `estudiante@linux-cli:${displayPath} (bash)`;
+
+            if (multilineState) {
+                terminalPrompt.textContent = '> ';
+                return;
+            }
+            terminalPrompt.textContent = `estudiante@linux:${displayPath}$`;
+        }
+
+        /* --- FUNCIONES DEL EDITOR NANO --- */
+        function openNanoEditor(fileName, dirObj) {
+            const existing = dirObj.items[fileName];
+            if (existing && existing.type === 'dir') {
+                printToTerminal(terminalMessages[currentLang].isDirError('nano', fileName), '#e06c75');
+                return;
+            }
+            nanoState = {
+                active: true,
+                fileName: fileName,
+                dirObj: dirObj,
+                executable: isFileExecutable(existing) || fileName.endsWith('.sh')
+            };
+            nanoFilenameEl.textContent = `GNU nano — ${fileName}`;
+            nanoTextarea.value = existing ? getFileContent(existing) : '#!/bin/bash\n';
+            nanoStatus.textContent = currentLang === 'ar'
+                ? "اكتب الأسطر بـ Enter — Ctrl+O للحفظ — Ctrl+X للخروج"
+                : "Escribe con Enter — Ctrl+O guardar — Ctrl+X salir";
+            nanoOverlay.classList.add('active');
+            nanoTextarea.focus();
+        }
+
+        function saveNanoFile() {
+            if (!nanoState.active) return;
+            const msg = terminalMessages[currentLang];
+            nanoState.dirObj.items[nanoState.fileName] = createFileNode(
+                nanoTextarea.value,
+                nanoState.executable || nanoState.fileName.endsWith('.sh')
+            );
+            nanoStatus.textContent = msg.nanoSaved(nanoState.fileName);
+        }
+
+        function exitNanoFile() {
+            if (!nanoState.active) return;
+            const msg = terminalMessages[currentLang];
+            const closedName = nanoState.fileName;
+            nanoOverlay.classList.remove('active');
+            nanoState = { active: false, fileName: '', dirObj: null, executable: false };
+            printToTerminal(msg.nanoClosed(closedName), '#98c379');
+            terminalInput.focus();
+        }
+
+        nanoTextarea.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key.toLowerCase() === 'o') {
+                e.preventDefault();
+                saveNanoFile();
+            } else if (e.ctrlKey && e.key.toLowerCase() === 'x') {
+                e.preventDefault();
+                exitNanoFile();
+            }
+        });
+
+        /* --- EJECUTAR SCRIPT SIMULADO --- */
+        function executeScriptContent(content, scriptName) {
+            const lines = content.split(/\r?\n/);
+            for (const rawL of lines) {
+                const line = rawL.trim();
+                if (!line || line.startsWith('#!')) continue;
+
+                const echoMatch = line.match(/^echo\s+(.+)$/);
+                if (echoMatch) {
+                    let txt = echoMatch[1].trim();
+                    if ((txt.startsWith('"') && txt.endsWith('"')) || (txt.startsWith("'") && txt.endsWith("'"))) {
+                        txt = txt.slice(1, -1);
+                    }
+                    printToTerminal(txt.replace(/\\n/g, '\n'), '#e6e6e6');
+                } else if (line === 'whoami') {
+                    printToTerminal('estudiante', '#e6e6e6');
+                } else if (line === 'pwd') {
+                    printToTerminal('/' + currentPath.join('/'), '#e6e6e6');
+                } else if (line === 'date') {
+                    printToTerminal(new Date().toString(), '#e6e6e6');
+                } else if (!line.startsWith('#')) {
+                    printToTerminal(`[${scriptName}] ${line}`, '#61afef');
+                }
+            }
+        }
+
+        function writeToFile(currentDir, targetFile, operator, newText, msg) {
+            const existing = currentDir.items[targetFile];
+            if (existing && typeof existing === 'object' && existing.type === 'dir') {
+                printToTerminal(msg.isDirError('cat', targetFile), '#e06c75');
+                return;
+            }
+            const isExec = isFileExecutable(existing) || targetFile.endsWith('.sh');
+            if (operator === '>>') {
+                const prevText = getFileContent(existing);
+                const combined = prevText ? prevText + '\n' + newText : newText;
+                currentDir.items[targetFile] = createFileNode(combined, isExec);
+                printToTerminal(msg.appendedLine(targetFile), '#98c379');
+            } else {
+                currentDir.items[targetFile] = createFileNode(newText, isExec);
+                printToTerminal(msg.overwrittenLine(targetFile), '#98c379');
+            }
+        }
+
+        /* --- HISTORIAL CON FLECHAS ARRIBA / ABAJO --- */
+        terminalInput.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowUp') {
+                if (commandHistory.length > 0 && historyIndex < commandHistory.length - 1) {
+                    event.preventDefault();
+                    historyIndex++;
+                    terminalInput.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                }
+                return;
+            }
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                if (historyIndex > 0) {
+                    historyIndex--;
+                    terminalInput.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                } else {
+                    historyIndex = -1;
+                    terminalInput.value = '';
+                }
+                return;
+            }
+
+            if (event.key === 'Enter') {
+                const rawLine = terminalInput.value;
+                const msg = terminalMessages[currentLang];
+                printToTerminal(`${terminalPrompt.textContent}${rawLine}`, '#0be881');
+                terminalInput.value = '';
+
+                if (!multilineState && rawLine.trim() !== '') {
+                    commandHistory.push(rawLine.trim());
+                    historyIndex = -1;
+                }
+
+                if (multilineState) {
+                    const currentDir = getCurrentDirObj();
+                    if (multilineState.mode === 'heredoc') {
+                        if (rawLine.trim() === multilineState.delimiter) {
+                            const finalText = multilineState.lines.join('\n');
+                            const op = multilineState.operator;
+                            const target = multilineState.targetFile;
+                            multilineState = null;
+                            updatePrompt();
+                            writeToFile(currentDir, target, op, finalText, msg);
+                        } else {
+                            multilineState.lines.push(rawLine);
+                        }
+                        return;
+                    }
+
+                    if (multilineState.mode === 'quote') {
+                        const q = multilineState.quoteChar;
+                        const closeMatch = rawLine.match(new RegExp(`^(.*?)${q}\\s+(>>|>)\\s+(\\S+)\\s*$`));
+                        if (closeMatch) {
+                            multilineState.lines.push(closeMatch[1]);
+                            const finalText = multilineState.lines.join('\n');
+                            const op = closeMatch[2];
+                            const target = closeMatch[3];
+                            multilineState = null;
+                            updatePrompt();
+                            writeToFile(currentDir, target, op, finalText, msg);
+                        } else {
+                            multilineState.lines.push(rawLine);
+                        }
+                        return;
+                    }
+                }
+
+                const rawCmd = rawLine.trim();
+                if (rawCmd === '') return;
+
+                const dotSlashMatch = rawCmd.match(/^\.\/(\S+)$/);
+                if (dotSlashMatch) {
+                    const scriptName = dotSlashMatch[1];
+                    const currentDir = getCurrentDirObj();
+                    const entry = currentDir.items[scriptName];
+                    if (!entry) {
+                        printToTerminal(msg.runNotFound(scriptName), '#e06c75');
+                    } else if (entry.type === 'dir') {
+                        printToTerminal(msg.isDirError('bash', scriptName), '#e06c75');
+                    } else if (!isFileExecutable(entry)) {
+                        printToTerminal(msg.runNotExec(scriptName), '#e5c07b');
+                    } else {
+                        executeScriptContent(getFileContent(entry), scriptName);
+                    }
+                    return;
+                }
+
+                const bashRunMatch = rawCmd.match(/^bash\s+(\S+)$/);
+                if (bashRunMatch) {
+                    const scriptName = bashRunMatch[1];
+                    const currentDir = getCurrentDirObj();
+                    const entry = currentDir.items[scriptName];
+                    if (!entry || entry.type === 'dir') {
+                        printToTerminal(msg.runNotFound(scriptName), '#e06c75');
+                    } else {
+                        executeScriptContent(getFileContent(entry), scriptName);
+                    }
+                    return;
+                }
+
+                const heredocMatch = rawCmd.match(/^cat\s+<<\s*['"]?([A-Za-z0-9_]+)['"]?\s+(>>|>)\s+(\S+)$/);
+                if (heredocMatch) {
+                    multilineState = {
+                        mode: 'heredoc',
+                        delimiter: heredocMatch[1],
+                        operator: heredocMatch[2],
+                        targetFile: heredocMatch[3],
+                        lines: []
+                    };
+                    updatePrompt();
+                    return;
+                }
+
+                const openQuoteMatch = rawCmd.match(/^echo\s+(["'])([^"']*)$/);
+                if (openQuoteMatch) {
+                    multilineState = {
+                        mode: 'quote',
+                        quoteChar: openQuoteMatch[1],
+                        lines: [openQuoteMatch[2]]
+                    };
+                    updatePrompt();
+                    return;
+                }
+
+                const redirectMatch = rawCmd.match(/^echo\s+(.+?)\s+(>>|>)\s+(\S+)$/);
+                if (redirectMatch) {
+                    const currentDir = getCurrentDirObj();
+                    let content = redirectMatch[1].trim();
+                    if ((content.startsWith('"') && content.endsWith('"')) || (content.startsWith("'") && content.endsWith("'"))) {
+                        content = content.slice(1, -1);
+                    }
+                    content = content.replace(/\\n/g, '\n');
+                    writeToFile(currentDir, redirectMatch[3], redirectMatch[2], content, msg);
+                    return;
+                }
+
+                const grepMatch = rawCmd.match(/^grep\s+(.+?)\s+(\S+)$/);
+                if (grepMatch) {
+                    const currentDir = getCurrentDirObj();
+                    let pattern = grepMatch[1].trim();
+                    if ((pattern.startsWith('"') && pattern.endsWith('"')) || (pattern.startsWith("'") && pattern.endsWith("'"))) {
+                        pattern = pattern.slice(1, -1);
+                    }
+                    const target = grepMatch[2];
+                    const entry = currentDir.items[target];
+                    if (!entry) {
+                        printToTerminal(msg.fileNotFound('grep', target), '#e06c75');
+                    } else if (entry.type === 'dir') {
+                        printToTerminal(msg.isDirError('grep', target), '#e06c75');
+                    } else {
+                        const matchedLines = getFileContent(entry).split(/\r?\n/).filter(l => l.includes(pattern));
+                        if (matchedLines.length === 0) {
+                            printToTerminal('(sin coincidencias)', '#7f8fa6');
+                        } else {
+                            matchedLines.forEach(ml => printToTerminal(ml, '#fde047'));
+                        }
+                    }
+                    return;
+                }
+
+                const args = rawCmd.split(/\s+/);
+                const cmd = args[0];
+                const arg1 = args[1];
+                const arg2 = args[2];
+                const currentDir = getCurrentDirObj();
+
+                switch (cmd) {
+                    case 'help':
+                        printToTerminal(msg.helpTitle, '#61afef');
+                        [
+                            msg.h_pwd, msg.h_ls, msg.h_cd, msg.h_mkdir, msg.h_touch,
+                            msg.h_nano, msg.h_chmod, msg.h_run, msg.h_heredoc, msg.h_echo_app,
+                            msg.h_cat, msg.h_head_tail, msg.h_wc, msg.h_grep, msg.h_find,
+                            msg.h_cp_mv, msg.h_rm, msg.h_whoami_date
+                        ].forEach(h => printToTerminal(h));
+                        break;
+
+                    case 'pwd':
+                        printToTerminal('/' + currentPath.join('/'));
+                        break;
+
+                    case 'whoami':
+                        printToTerminal('estudiante');
+                        break;
+
+                    case 'date':
+                        printToTerminal(new Date().toString());
+                        break;
+
+                    case 'clear':
+                        terminalOutput.innerHTML = '';
+                        break;
+
+                    case 'echo':
+                        printToTerminal(args.slice(1).join(' ').replace(/^['"]|['"]$/g, '').replace(/\\n/g, '\n'));
+                        break;
+
+                    case 'ls': {
+                        const entries = Object.keys(currentDir.items);
+                        if (entries.length === 0) {
+                            printToTerminal(msg.emptyDir, '#7f8fa6');
+                        } else {
+                            const showLong = arg1 === '-la' || arg1 === '-l' || arg1 === '-a';
+                            if (showLong) {
+                                entries.forEach(name => {
+                                    const item = currentDir.items[name];
+                                    if (item.type === 'dir') {
+                                        printToTerminal(`drwxr-xr-x  estudiante  ${name}/`, '#61afef');
+                                    } else {
+                                        const perms = isFileExecutable(item) ? '-rwxr-xr-x' : '-rw-r--r--';
+                                        const color = isFileExecutable(item) ? '#0be881' : '#e6e6e6';
+                                        printToTerminal(`${perms}  estudiante  ${name}`, color);
+                                    }
+                                });
+                            } else {
+                                const formatted = entries.map(name => {
+                                    const item = currentDir.items[name];
+                                    if (item.type === 'dir') return name + '/';
+                                    return isFileExecutable(item) ? name + '*' : name;
+                                }).join('   ');
+                                printToTerminal(formatted, '#61afef');
+                            }
+                        }
+                        break;
+                    }
+
+                    case 'mkdir':
+                        if (!arg1) {
+                            printToTerminal(msg.mkdirMissing, '#e06c75');
+                        } else if (currentDir.items[arg1]) {
+                            printToTerminal(msg.mkdirExists(arg1), '#e06c75');
+                        } else {
+                            currentDir.items[arg1] = { type: 'dir', items: {} };
+                            printToTerminal(msg.mkdirCreated(arg1), '#98c379');
+                        }
+                        break;
+
+                    case 'touch':
+                        if (!arg1) {
+                            printToTerminal(msg.touchMissing, '#e06c75');
+                        } else {
+                            if (!currentDir.items[arg1]) {
+                                currentDir.items[arg1] = createFileNode('', arg1.endsWith('.sh'));
+                            }
+                            printToTerminal(msg.touchCreated(arg1), '#98c379');
+                        }
+                        break;
+
+                    case 'nano':
+                        if (!arg1) {
+                            printToTerminal(msg.nanoMissing, '#e06c75');
+                        } else {
+                            openNanoEditor(arg1, currentDir);
+                        }
+                        break;
+
+                    case 'chmod':
+                        if (!arg1 || !arg2) {
+                            printToTerminal(msg.chmodMissing, '#e06c75');
+                        } else {
+                            const targetEntry = currentDir.items[arg2];
+                            if (!targetEntry) {
+                                printToTerminal(msg.chmodNotFound(arg2), '#e06c75');
+                            } else if (targetEntry.type === 'dir') {
+                                printToTerminal(msg.isDirError('chmod', arg2), '#e06c75');
+                            } else {
+                                const isExec = arg1.includes('x') || arg1.startsWith('7') || arg1.startsWith('5');
+                                const currentTxt = getFileContent(targetEntry);
+                                currentDir.items[arg2] = createFileNode(currentTxt, isExec);
+                                printToTerminal(msg.chmodDone(arg2, isExec), '#98c379');
+                            }
+                        }
+                        break;
+
+                    case 'cat':
+                        if (!arg1) {
+                            printToTerminal(msg.fileMissing('cat'), '#e06c75');
+                        } else if (!currentDir.items[arg1]) {
+                            printToTerminal(msg.fileNotFound('cat', arg1), '#e06c75');
+                        } else if (currentDir.items[arg1].type === 'dir') {
+                            printToTerminal(msg.isDirError('cat', arg1), '#e06c75');
+                        } else {
+                            printToTerminal(getFileContent(currentDir.items[arg1]));
+                        }
+                        break;
+
+                    case 'head':
+                    case 'tail':
+                        if (!arg1) {
+                            printToTerminal(msg.fileMissing(cmd), '#e06c75');
+                        } else if (!currentDir.items[arg1]) {
+                            printToTerminal(msg.fileNotFound(cmd, arg1), '#e06c75');
+                        } else if (currentDir.items[arg1].type === 'dir') {
+                            printToTerminal(msg.isDirError(cmd, arg1), '#e06c75');
+                        } else {
+                            const allLines = getFileContent(currentDir.items[arg1]).split(/\r?\n/);
+                            const sliceLines = cmd === 'head' ? allLines.slice(0, 5) : allLines.slice(-5);
+                            printToTerminal(sliceLines.join('\n'));
+                        }
+                        break;
+
+                    case 'wc':
+                        if (!arg1) {
+                            printToTerminal(msg.fileMissing('wc'), '#e06c75');
+                        } else {
+                            const targetFile = (arg1 === '-l' && arg2) ? arg2 : arg1;
+                            const entry = currentDir.items[targetFile];
+                            if (!entry) {
+                                printToTerminal(msg.fileNotFound('wc', targetFile), '#e06c75');
+                            } else if (entry.type === 'dir') {
+                                printToTerminal(msg.isDirError('wc', targetFile), '#e06c75');
+                            } else {
+                                const txt = getFileContent(entry);
+                                const count = txt === '' ? 0 : txt.split(/\r?\n/).length;
+                                printToTerminal(`${count} ${targetFile}`);
+                            }
+                        }
+                        break;
+
+                    case 'find': {
+                        const searchPattern = (arg1 === '.' && arg2 === '-name' && args[3])
+                            ? args[3].replace(/^['"]|['"]$/g, '')
+                            : (arg1 || '*');
+                        const names = Object.keys(currentDir.items);
+                        const matches = names.filter(n => searchPattern === '*' || n.includes(searchPattern.replace(/\*/g, '')));
+                        if (matches.length === 0) {
+                            printToTerminal('(sin resultados)', '#7f8fa6');
+                        } else {
+                            matches.forEach(m => printToTerminal(`./${m}`, '#61afef'));
+                        }
+                        break;
+                    }
+
+                    case 'cp':
+                        if (!arg1 || !arg2) {
+                            printToTerminal(msg.cpMissing, '#e06c75');
+                        } else if (!currentDir.items[arg1]) {
+                            printToTerminal(msg.fileNotFound('cp', arg1), '#e06c75');
+                        } else {
+                            currentDir.items[arg2] = JSON.parse(JSON.stringify(currentDir.items[arg1]));
+                            printToTerminal(msg.cpDone(arg1, arg2), '#98c379');
+                        }
+                        break;
+
+                    case 'mv':
+                        if (!arg1 || !arg2) {
+                            printToTerminal(msg.mvMissing, '#e06c75');
+                        } else if (!currentDir.items[arg1]) {
+                            printToTerminal(msg.fileNotFound('mv', arg1), '#e06c75');
+                        } else {
+                            currentDir.items[arg2] = currentDir.items[arg1];
+                            delete currentDir.items[arg1];
+                            printToTerminal(msg.mvDone(arg1, arg2), '#98c379');
+                        }
+                        break;
+
+                    case 'rm':
+                        if (!arg1) {
+                            printToTerminal(msg.rmMissing, '#e06c75');
+                        } else {
+                            const targetName = (arg1 === '-rf' || arg1 === '-r' || arg1 === '-f') ? arg2 : arg1;
+                            if (!targetName) {
+                                printToTerminal(msg.rmMissing, '#e06c75');
+                                return;
+                            }
+                            const resolved = resolveTargetPath(targetName, currentDir);
+                            if (!resolved || !resolved.dir.items[resolved.name]) {
+                                printToTerminal(msg.rmNotFound(targetName), '#e06c75');
+                            } else {
+                                delete resolved.dir.items[resolved.name];
+                                printToTerminal(msg.rmDeleted(targetName), '#98c379');
+                            }
+                        }
+                        break;
+
+                    case 'cd':
+                        if (!arg1 || arg1 === '~') {
+                            currentPath = ['home', 'estudiante'];
+                        } else if (arg1 === '..') {
+                            if (currentPath.length > 2) {
+                                currentPath.pop();
+                            } else {
+                                printToTerminal(msg.cdRoot, '#e5c07b');
+                            }
+                        } else if (currentDir.items[arg1] && currentDir.items[arg1].type === 'dir') {
+                            currentPath.push(arg1);
+                        } else {
+                            printToTerminal(msg.cdNotFound(arg1), '#e06c75');
+                        }
+                        updatePrompt();
+                        break;
+
+                    default:
+                        printToTerminal(msg.notFound(cmd), '#e06c75');
+                }
+            }
+        });
+
+        updateHeaderButtons();
+        initTerminalBanner();
+        updatePrompt();
+    </script>
+
+</body></html>
